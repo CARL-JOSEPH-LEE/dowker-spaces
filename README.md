@@ -1,67 +1,72 @@
-# One Dowker space, three answers
+# Watson 想找的反例，还能回答第三道题
 
-**Yes** to Problems **492** and **502** of *Open Problems in Topology II*. **No** to **Watson's Problem 39**. A single space gives all three answers in ZFC.
+> “我试了很久，想让可数仿紧性失效，可每次仿林德勒夫性也跟着失效了。”
+>
+> —— Stephen Watson，[*Open Problems in Topology*，1990 年，第 53 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=57)（中译）
 
-[中文讲义 PDF](docs/dowker.zh.pdf) · [中文报告 PowerPoint](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/raw/refs/heads/main/docs/seminar.zh.pptx) · [Detailed construction](docs/construction.md) · [Lean theorem](Dowker.lean) · [Public proof records](docs/sources.md)
+**我们在 ZFC 中构造了一个仿林德勒夫的 Dowker 空间，而且只用一个连续实函数，就能把它的所有点区分开。** 这个空间既是 Watson 第 39 题的反例，也是他第 40 题要找的例子。连续单射让它还回答了另一问，次可度量的 Dowker 空间能否存在。
 
-[![一个 Dowker 空间回答三个经典问题。点击阅读中文讲义。](docs/cover.jpg)](docs/dowker.zh.pdf)
+[读中文讲义（6 页）](docs/dowker.zh.pdf) · [下载中文演示（14 页）](https://raw.githubusercontent.com/CARL-JOSEPH-LEE/dowker-spaces/main/docs/seminar.zh.pptx) · [看详细构造（英文）](docs/construction.md) · [核对 Lean 定理](Dowker.lean) · [查原题和公开证明](docs/sources.md)
 
-## The joint theorem
+## 492 和 502 是哪本书里的题？
 
-There exists a normal $T_1$ space $X$ of cardinality $2^{\aleph_0}$ admitting a **continuous injection into the real line**. Every open cover of $X$ admits a **locally countable open refinement**. Yet $X\times[0,1]$ **fails to be normal**.
+这两个编号出自 Elliott Pearl 主编的《Open Problems in Topology II》（Elsevier，2007）。Paul J. Szeptycki 在第 27 章 [*Small Dowker spaces*](https://doi.org/10.1016/B978-044452208-5/50027-2) 收录了这两问。Watson 的编号则来自 [1990 年版第 4 章](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56)。
 
-In fact the *same* $X$ has a nonnormal product with every $T_1$ space containing a countable nonclosed subset. Even the convergent sequence $\{0\}\cup\{1/n:n\ge 1\}$ works as the second factor. The [short Lean proof](Dowker.lean) combines the joint construction with the classical product criterion.
-
-| Question | Answer | Formal proof |
+| 原题 | 问题 | 同一空间给出的答案 |
 |---|---|---|
-| [492](https://topologybyexample.com/problems/tbe-op-0556.html) · Does a submetrizable Dowker space exist in ZFC? | **Yes.** A continuous real injection gives a coarser metric topology. | [BookProblem492](Conjectures/BookProblems/BookProblem492.lean#L867) |
-| [502, also Watson 40](https://topologybyexample.com/problems/tbe-op-0379.html) · Can a Dowker space be para-Lindelöf? | **Yes.** Every open cover has an open refinement meeting only countably many members near each point. | [BookProblem502](Conjectures/BookProblems/BookProblem502.lean#L1558) |
-| [Watson 39](https://topologybyexample.com/problems/tbe-op-0102.html) · Is every regular para-Lindelöf $T_1$ space countably paracompact? | **No.** The example is even normal. Countable paracompactness would force normality of the interval product. | [Watson39](Conjectures/BookProblems/Watson39.lean#L257) |
-| Joint strengthening · Can one space witness both existence results? | **Yes**, with cardinality exactly the continuum. | [RealParaDowker](Conjectures/BookProblems/RealParaDowker.lean#L1944) |
+| [Watson 39，1990 年第 52 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56) | 正则 $T_1$ 仿林德勒夫空间一定可数仿紧吗？ | [否，这个反例甚至正规。](Conjectures/BookProblems/Watson39.lean#L257) |
+| [502，章内第 16 题，第 237 页](https://topologybyexample.com/problems/tbe-op-0379.html) | 能否构造仿林德勒夫的 Dowker 空间？即 Tall 和 Watson 的问题，也是 Watson 40。 | [能。它的存在直接否定了上一问。](Conjectures/BookProblems/BookProblem502.lean#L1558) |
+| [492，章内第 6 题，第 235 页](https://topologybyexample.com/problems/tbe-op-0556.html) | 能否构造次可度量的 Dowker 空间？ | [能。连续单射给出一个较粗的可度量拓扑。](Conjectures/BookProblems/BookProblem492.lean#L867) |
 
-The answer to Watson 39 follows already from the example for 502. The joint theorem adds the real injection to the covering property.
+## 从“附近可数”到“附近有限”，差了多远？
 
-## What changes in the joint construction?
+把一个空间用开集盖住，允许用更小的开集重新覆盖它，每个新开集都要落在某个原开集里。拓扑学家称这为**开加细**。
 
-In Balogh's layered approach, one needs enough contact between successive heights to destroy normality of the product. Giving every point a distinct real label constrains which contacts are possible. A second constraint comes from open covers. A countable list of covering indices that works near one label may fail elsewhere in the same fiber.
+假设无论给什么开覆盖，总能重新盖一次，让每个点都有一个邻域，至多碰到可数个新开集。如果一开始就只给可数个开集，能不能再进一步，让每个点附近只碰到有限个新开集？
 
-The construction lets that list vary **locally constantly**. For a fiber $A$ of irrational labels and rational endpoints $r<s$,
+我们的空间做不到。另一个看出它有多特别的办法是做乘积。这个空间本身正规，意味着任意两个不交闭集都能用不交开邻域分开。**只要给它添一条闭区间作为第二个坐标，这种分离就可能失败。** 甚至把闭区间换成一个收敛序列连同它的极限点也一样。
+
+[![分层构造示意，点击阅读中文讲义](docs/cover.jpg)](docs/dowker.zh.pdf)
+
+## 联合构造难在哪里？
+
+[联合定理](Conjectures/BookProblems/RealParaDowker.lean#L1944)给出基数为 $2^{\aleph_0}$ 的正规 $T_1$ 空间 $X$，它有连续单射 $X\to\mathbb R$，每个开覆盖都有局部可数的开加细，而 $X\times[0,1]$ 不正规。[乘积推论](Dowker.lean)还允许将闭区间换成任何含有可数非闭子集的 $T_1$ 空间。
+
+分别给两道存在题各找一个例子，还不能保证两种性质在同一个空间里相容。沿用 [Balogh 的分层构造](https://doi.org/10.1090/S0002-9939-96-03610-6)时，需要让不同层彼此足够接近，才能破坏乘积的正规性。可一旦给不同的点赋予不同的实数标签，连续性又会限制哪些层间联系能够保留。一个位置可用的覆盖索引表，换个位置可能就失效了。
+
+关键在于让索引表**随位置改变，但在每个点附近保持不变**。纤维 $A$ 只含无理数标签。对有理数 $r<s$，有
 
 $$
 A\cap(r,s)=A\cap[r,s].
 $$
 
-This gives a relatively clopen region on which a list can safely be used. The proof coordinates the exceptional regions across heights and keeps a common support of positive measure. The last step finds a point in every open enlargement of the closed tails, even though the tails themselves have empty intersection.
+因此这块区域在纤维中既开又闭，切换索引表就不会在边界上出错。再统一控制各层舍去的例外集，就能留下所有层共用的正测度支撑，保住所需的层间联系。
 
-Read the [construction](docs/construction.md) or jump to [the switch](Conjectures/BookProblems/RealParaDowker.lean#L287), [the common support](Conjectures/BookProblems/RealParaDowker.lean#L1253), [the tail argument](Conjectures/BookProblems/RealParaDowker.lean#L1490) and [the open refinement](Conjectures/BookProblems/RealParaDowker.lean#L1890).
+沿着证明读下去，可以依次查看[索引表切换](Conjectures/BookProblems/RealParaDowker.lean#L287)、[共同支撑](Conjectures/BookProblems/RealParaDowker.lean#L1253)、[闭尾集论证](Conjectures/BookProblems/RealParaDowker.lean#L1490)和[开加细](Conjectures/BookProblems/RealParaDowker.lean#L1890)。
 
-## What would Balogh's stronger question require?
+## 想和同行讨论的下一步
 
-[Balogh 6(1)](https://topologybyexample.com/problems/tbe-op-0539.html) asks for a **collectionwise normal** para-Lindelöf Dowker space. Our example supplies the covering and Dowker properties. In any para-Lindelöf space, a discrete family of closed sets has a **locally countable** open expansion. We include a [Lean proof of this elementary consequence](Expansion.lean).
+[Balogh 第 6(1) 题](https://topologybyexample.com/problems/tbe-op-0539.html)进一步要求集合族正规性。给定任意离散闭集族，仿林德勒夫性已经能给每个闭集配一个开邻域，使这些邻域构成[局部可数的族](Expansion.lean)。但不同邻域仍可能重叠。
 
-To see the distinction, refine a cover by neighborhoods each meeting at most one closed set. Group the refining members according to the closed set they meet. Each group gives an open neighborhood, but distinct groups may overlap. Simultaneous **pairwise disjoint** open neighborhoods for arbitrary discrete closed families would be needed to settle Balogh 6(1). We do not claim that step.
+**能否把这些开邻域选得两两不交，同时保住闭尾集的任意开扩张必有公共点这一性质？** 这一步尚未证明。欢迎熟悉集合论拓扑的同行一起判断，分层构造中的分离条件能否加强到这个程度。
 
-## Reproduce the Lean checks
+## 在本地复核
 
-Install [elan](https://github.com/leanprover/elan). The repository pins Lean 4.36.0 and Mathlib [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The imports require no Goldbach account or checkout.
+安装 [elan](https://github.com/leanprover/elan) 后运行以下命令。项目锁定 Lean 4.36.0 和 Mathlib [fc4f59e](https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)，无需 Goldbach 账号。
 
-```sh
+~~~sh
 git clone https://github.com/CARL-JOSEPH-LEE/dowker-spaces.git
 cd dowker-spaces
 lake exe cache get
 lake build
 lake env lean Audit.lean
-```
+~~~
 
-[Audit.lean](Audit.lean) prints the dependencies of all six declarations. Each reports only `propext`, `Classical.choice` and `Quot.sound`. The four original modules retain their source headers and legacy import style. Lean may suggest adding a module header.
+[Audit.lean](Audit.lean) 列出六个声明的公理依赖，均仅涉及 propext、Classical.choice 和 Quot.sound。四个存档模块保留了原文件头和原有导入方式，Lean 可能提示添加模块头。
 
-## Sources and credit
+## 文献、署名与验证范围
 
-- [Watson, *Problems I wish I could Solve*](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56), §7, pp. 52–53 (1990). Chapter questions 39 and 40 are volume questions 107 and 108.
-- [Szeptycki, *Small Dowker spaces*](https://doi.org/10.1016/B978-044452208-5/50027-2), Chapter 27 (2007). Questions 6 and 16 correspond to 492 and 502. The latter is attributed to Tall and Watson.
-- [Dowker, *On countably paracompact spaces*](https://doi.org/10.4153/CJM-1951-026-2) (1951), [Atsuji on products](https://dml.cz/manakin/handle/10338.dmlcz/700626), and [Balogh, *A small Dowker space in ZFC*](https://doi.org/10.1090/S0002-9939-96-03610-6) (1996).
-- [Formal Conjectures, Chapter 27](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean) and [Topology by Example, BaloghLayers](https://topologybyexample.com/lean/Spaces/BaloghLayers.html). See [NOTICE](NOTICE) and the individual Lean headers.
-
-DJ Carl (@CARL-JOSEPH-LEE), with Codex assistance in research, formalization and exposition. The four archived proofs were merged into [Goldbach Proofs](docs/sources.md). The two additional declarations are explanatory corollaries. Lean checks the stated propositions. We make no claim of publication priority or journal peer review.
-
-[中文讲义源文件](docs/dowker.zh.tex) uses XeLaTeX with SimSun, SimHei and Microsoft YaHei. The [slides](docs/seminar.zh.pptx) include Chinese speaker notes and sources. The cover is a conceptual illustration.
+- 乘积判据见 [Dowker（1951）](https://doi.org/10.4153/CJM-1951-026-2) 和 [Atsuji 关于乘积的论文](https://dml.cz/manakin/handle/10338.dmlcz/700626)。
+- 形式化题面及参考构造见 [Formal Conjectures 第 27 章](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean)、[Topology by Example 的 BaloghLayers](https://topologybyexample.com/lean/Spaces/BaloghLayers.html)、[NOTICE](NOTICE) 及各 Lean 文件头。
+- DJ Carl（@CARL-JOSEPH-LEE），Codex 参与研究、形式化与写作。四份证明已合并至 [Goldbach Proofs](docs/sources.md)，另两条推论供解读。Lean 核验的是所陈述的命题。本文不主张文献首创权，也未经过期刊同行评审。
+- [中文讲义源文件](docs/dowker.zh.tex) 使用 XeLaTeX、宋体、黑体和微软雅黑。[中文演示](docs/seminar.zh.pptx) 含讲者备注与来源，封面为分层构造意象图。

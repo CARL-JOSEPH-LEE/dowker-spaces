@@ -1,12 +1,28 @@
-# Source provenance
+# 原题出处与公开证明
 
-These four Lean files reproduce the public Goldbach versions byte for byte. Each link targets a specific commit. Run `sha256sum -c SHA256SUMS` from the repository root to verify the local copies.
+## 从原书查题
 
-* [BookProblem492](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7a2ec2216dee6f3e1b0d0686a219c99d9b5e7a4e/lean/Conjectures/BookProblems/BookProblem492.lean) · [PR 14924](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14924) · [Goldbach task](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-book-problem-492)
-* [BookProblem502](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/22c87e8d4dd7bde2d311e0e6772d4273780c3b0f/lean/Conjectures/BookProblems/BookProblem502.lean) · [PR 14931](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14931) · [Goldbach task](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-book-problem-502)
-* [RealParaDowker](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7a7204268e7b1f46e561cf1190009a04950f5ab1/lean/Conjectures/BookProblems/RealParaDowker.lean) · [PR 14950](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14950) · [Goldbach task](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-real-para-dowker)
-* [Watson39](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/12cd7368f0734711c695017f1045292557776cf0/lean/Conjectures/BookProblems/Watson39.lean) · [PR 15021](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15021) · [Goldbach task](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-watson-39)
+Elliott Pearl 主编的 *Open Problems in Topology II*（Elsevier，2007）第 27 章由 Paul J. Szeptycki 撰写，题为 [Small Dowker spaces](https://doi.org/10.1016/B978-044452208-5/50027-2)。下表的页码按纸书标注。
 
-[Dowker.one_space](../Dowker.lean) is a corollary assembled for this repository. It applies the product theorem in Watson39 to the witness produced by RealParaDowker. It has no separate Goldbach submission.
+| 2007 年全书编号 | 章内编号和页码 | 数学问题 | Formal Conjectures 题面 |
+|---|---|---|---|
+| 492 | [第 6 题，第 235 页](https://topologybyexample.com/problems/tbe-op-0556.html) | 次可度量的 Dowker 空间是否存在？ | [problem_492](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean#L68-L74) |
+| 502 | [第 16 题，第 237 页](https://topologybyexample.com/problems/tbe-op-0379.html) | 仿林德勒夫的 Dowker 空间是否存在？（Tall、Watson） | [problem_502](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean#L113-L122) |
 
-See the source headers and [NOTICE](../NOTICE) for attributions. The English manuscript presents the joint argument. The Chinese notes and talk outline it. The talk uses an AI-generated illustration of the layers. A line through the layers symbolizes transfer between neighborhoods, not a repeated label.
+另一本书 *Open Problems in Topology*（J. van Mill 和 G. M. Reed 主编，1990）第 4 章由 Stephen Watson 撰写。他在[第 52 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56)列出第 39 题（全书第 107 题），在[第 53 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=57)列出第 40 题（全书第 108 题）。后者与 2007 年的第 502 题相同。
+
+## 从 Goldbach 核对提交
+
+以下四个 Lean 文件与相应提交中的公开版本逐字节一致。每行第一个链接指向固定版本，PR 链接指向合并记录。可在仓库根目录运行 `sha256sum -c SHA256SUMS` 核对文件。
+
+* [BookProblem492](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7a2ec2216dee6f3e1b0d0686a219c99d9b5e7a4e/lean/Conjectures/BookProblems/BookProblem492.lean) · [PR 14924](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14924) · [Goldbach 题页](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-book-problem-492)
+* [BookProblem502](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/22c87e8d4dd7bde2d311e0e6772d4273780c3b0f/lean/Conjectures/BookProblems/BookProblem502.lean) · [PR 14931](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14931) · [Goldbach 题页](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-book-problem-502)
+* [RealParaDowker](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7a7204268e7b1f46e561cf1190009a04950f5ab1/lean/Conjectures/BookProblems/RealParaDowker.lean) · [PR 14950](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/14950) · [Goldbach 题页](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-real-para-dowker)
+* [Watson39](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/12cd7368f0734711c695017f1045292557776cf0/lean/Conjectures/BookProblems/Watson39.lean) · [PR 15021](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/15021) · [Goldbach 题页](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-watson-39)
+
+## 仓库附加的两个推论
+
+- [Dowker.one_space](../Dowker.lean) 将 Watson39 的乘积判据用于 RealParaDowker 构造的空间，直接验证三问可以共用同一个空间。
+- [Dowker.locallyCountableExpansion](../Expansion.lean) 说明仿林德勒夫性如何给出局部可数的开扩张。它用来解释与 Balogh 第 6(1) 题的距离。
+
+两条均为解读原成果的推论，不另计为 Goldbach 提交。原始声明及致谢见各源码文件头和 [NOTICE](../NOTICE)。中文讲义与演示文稿概述证明，英文手稿给出详细构造。封面采用 AI 生成的分层示意图，光线表示层间传递关系。

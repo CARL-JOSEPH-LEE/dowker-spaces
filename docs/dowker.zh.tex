@@ -24,8 +24,43 @@
 \fancyfoot[R]{\small\thepage}
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \begin{document}\color{ink}
-\head{主定理\quad / \quad 集合论公理系统 ZFC}{一个 Dowker 空间回答三个经典问题}
-{\large 我们肯定回答《Open Problems in Topology II》第 492、502 题，并给出 Watson 第 39 题的反例。三个答案可以取同一个空间。}
+\begingroup\fontsize{12.3}{16}\selectfont
+\head{一个 Dowker 空间与两本拓扑学问题集}{Watson 想找的反例，还能回答第三道题}
+
+1990 年，Watson 在《Open Problems in Topology》中写下了自己的困难。
+
+\begin{quote}
+{\sffamily\large\color{sea}“我试了很久，想让可数仿紧性失效，可每次仿林德勒夫性也跟着失效了。”}\par
+\hfill\href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf\#page=57}{Stephen Watson，第 53 页，原文中译}
+\end{quote}
+
+\sect{从“可数”到“有限”，差了多远？}
+设想你要用许多小开集重新覆盖一个空间，每个小开集都落在原来某个开集里。拓扑学家把这叫作给开覆盖做一次\textbf{开加细}。
+
+如果对任意开覆盖，都能做一次开加细，让每个点有一个邻域，至多碰到\textbf{可数个}新开集，我们就称这个空间具有仿林德勒夫性。
+
+现在把任务限制在原来就只有可数个开集的情形。能否做得更好，让每个点都有一个邻域，只碰到\textbf{有限个}新开集？这就是 Watson 第 39 题对正则 $T_1$ 空间提出的问题。
+
+{\large\bfseries 不能。即使空间正规，也可能做不到。}
+
+\sect{一个空间为什么能回答三问？}
+我们在 ZFC 中构造了这样一个正规 $T_1$ 空间。它保住了仿林德勒夫性，却失去了可数仿紧性。这恰好是 Watson 第 40 题要找的 Dowker 空间，也是第 39 题的反例。
+
+更意外的是，\textbf{只用一个连续实函数，就能把空间中所有的点区分开。} 这使同一个空间还回答了 2007 年《Open Problems in Topology II》的第 492 题。书中的第 502 题正是 Watson 第 40 题。
+
+\sect{两种构造怎样才能相容？}
+Balogh 的分层构造要让不同层彼此足够接近，才能破坏乘积的正规性。给点赋予不同的实数标签，却会限制层间联系。我们的办法是让覆盖索引表随标签改变，在每个点附近保持不变，再用同一个测度估计为所有层留出共同支撑。第 3 至 5 页给出这一步的细节。
+
+\sect{下一步能否把邻域彻底分开？}
+对任意离散闭集族，我们能给每个闭集配一个开邻域，让这族邻域局部可数。要回答\href{https://topologybyexample.com/problems/tbe-op-0539.html}{Balogh 第 6(1) 题}，还需要让它们两两不交，同时保住反例的其他性质。这个构造能否做到？\par\endgroup
+
+\newpage
+\head{原题出处与联合定理\quad / \quad ZFC}{一个 Dowker 空间回答三个经典问题}
+{\large 第 492 题和第 502 题的答案都是肯定的。同一个空间还给出了 Watson 第 39 题的反例。}
+
+两题收录于 Elliott Pearl 主编的《Open Problems in Topology II》（Elsevier，2007）第 27 章 \href{https://doi.org/10.1016/B978-044452208-5/50027-2}{Small Dowker spaces}，作者为 Paul J. Szeptycki。\href{https://topologybyexample.com/problems/tbe-op-0556.html}{第 492 题}是章内第 6 题（第 235 页），\href{https://topologybyexample.com/problems/tbe-op-0379.html}{第 502 题}是章内第 16 题（第 237 页），后者归于 Tall 和 Watson。
+
+Watson 的编号出自 1990 年的《Open Problems in Topology》\href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf\#page=56}{第 4 章，第 52 至 53 页}。其中第 40 题与上述第 502 题是同一问。
 
 \sect{联合定理}
 存在基数为 $\cc=2^{\aleph_0}$ 的正规 $T_1$ 空间 $X$，满足下列条件。
@@ -34,7 +69,7 @@
 \item $X$ 的每个开覆盖都具有局部可数的开加细。
 \item $X\times[0,1]$ 不正规，因而 $X$ 不可数仿紧。
 \end{enumerate}
-最后一项与正规 $T_1$ 条件使 $X$ 成为 Dowker 空间。有了前两项，实数标签能连续地区分所有点，覆盖又能在局部得到可数控制。这两种性质可以同时成立，仍然无法保证乘积正规。
+正规 $T_1$ 空间与闭区间的乘积若不正规，就称这个空间为 Dowker 空间。
 
 \sect{第 492 题\quad 是否存在次可度量的 Dowker 空间？}
 存在。把欧氏拓扑沿 $f$ 拉回，在同一个点集上便得到一个较粗的可度量拓扑。具体地，$d(x,y)=|f(x)-f(y)|$ 是度量，所有 $d$-开球在原拓扑中都开。这也解释了为什么只需连续单射，无须假设逆映射连续。
@@ -152,7 +187,7 @@ Watson 39&\src{Watson39}{Watson39}&\pr{15021}\\
 {\small
 \href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf\#page=56}{S. Watson, Problems I wish I could Solve}，1990，第 52 至 53 页。章内第 39、40 题对应全书第 107、108 题。
 
-\href{https://doi.org/10.1016/B978-044452208-5/50027-2}{P. J. Szeptycki, Small Dowker spaces}，2007，第 27 章。章内第 6、16 题对应全书第 492、502 题。后者归于 Tall 与 Watson。
+\href{https://doi.org/10.1016/B978-044452208-5/50027-2}{P. J. Szeptycki, Small Dowker spaces}，2007，第 27 章。第 235 页的第 6 题对应第 492 题，第 237 页的第 16 题对应第 502 题。
 
 \href{https://doi.org/10.4153/CJM-1951-026-2}{C. H. Dowker, On countably paracompact spaces}，1951。另见\href{https://dml.cz/manakin/handle/10338.dmlcz/700626}{M. Atsuji 的乘积工作}。
 
