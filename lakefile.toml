@@ -1,5 +1,5 @@
 name = "conjectures"
-defaultTargets = ["Dowker"]
+defaultTargets = ["Dowker", "Paper"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,7 @@ name = "Expansion"
 
 [[lean_lib]]
 name = "Supplement"
+
+[[lean_lib]]
+name = "Paper"
+globs = ["Paper", "Paper.+"]

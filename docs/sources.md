@@ -28,4 +28,8 @@ Elliott Pearl 主编的 *Open Problems in Topology II*（Elsevier，2007）第 2
 - [BothLayers.commonCompact](../Supplement.lean) 将这一结论应用于构造所得拓扑的闭尾集开扩张。
 - [BothLayers.noPointFinite](../Supplement.lean) 证明初始层构成的开覆盖没有点有限的开加细。
 
-以上五个声明是独立仓库的补充，不另计为 Goldbach 提交。原始声明及致谢见各源码文件头和 [NOTICE](../NOTICE)。中文讲义与演示文稿概述证明，英文手稿给出详细构造。封面采用 AI 生成的分层示意图，光线表示层间传递关系。
+## 论文对应的形式化证明
+
+[论文与 Lean 对照表](paper.md)按英文稿的页码和编号给出全部九条正式结论。[Paper.lean](../Paper.lean) 从给定的可数开覆盖直接推出不可数仿紧性。[Paper 目录](../Paper)补充区间逼近、条件扩充、可行性、代表选择、公共支撑与相邻层传递的证明。对原始构造的复用和改写见各文件头及 [NOTICE](../NOTICE)。
+
+以上独立补充均不另计为 Goldbach 提交。中文讲义与演示文稿概述证明，英文构造笔记详述乘积证明。封面采用 AI 生成的分层示意图，光线表示层间传递关系。

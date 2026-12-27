@@ -6,7 +6,7 @@
 
 **我们在 ZFC 中构造了一个仿林德勒夫的 Dowker 空间，而且只用一个连续实函数，就能把它的所有点区分开。** 这个空间既是 Watson 第 39 题的反例，也是他第 40 题要找的例子。连续单射让它还回答了另一问，次可度量的 Dowker 空间能否存在。
 
-[读中文讲义（6 页）](docs/dowker.zh.pdf) · [下载中文演示（14 页）](https://raw.githubusercontent.com/CARL-JOSEPH-LEE/dowker-spaces/main/docs/seminar.zh.pptx) · [看详细构造（英文）](docs/construction.md) · [核对 Lean 定理](Dowker.lean) · [查原题和公开证明](docs/sources.md)
+[按论文编号查九条 Lean 证明](docs/paper.md) · [读中文讲义（6 页）](docs/dowker.zh.pdf) · [下载中文演示（14 页）](https://raw.githubusercontent.com/CARL-JOSEPH-LEE/dowker-spaces/main/docs/seminar.zh.pptx) · [看详细构造（英文）](docs/construction.md) · [查原题和公开证明](docs/sources.md)
 
 ## 492 和 502 是哪本书里的题？
 
@@ -44,6 +44,17 @@ $$
 
 沿着证明读下去，可以依次查看[索引表切换](Conjectures/BookProblems/RealParaDowker.lean#L287)、[共同支撑](Conjectures/BookProblems/RealParaDowker.lean#L1253)、[闭尾集论证](Conjectures/BookProblems/RealParaDowker.lean#L1490)和[开加细](Conjectures/BookProblems/RealParaDowker.lean#L1890)。
 
+## 如何核对联合定理
+
+英文稿 *A Submetrizable Para-Lindelöf Dowker Space* 的[定理 1.1](Paper.lean#L101)给出同一个空间的全部性质。仓库保留了两种证明不可数仿紧性的方式。
+
+| 证明 | 关键一步 | Lean 入口 |
+|---|---|---|
+| 论文的开覆盖证明 | 闭尾集的任意开扩张在第零层有公共点，因而初始层覆盖没有点有限的开加细 | [`Dowker.Paper.joint`](Paper.lean#L101) |
+| 原始乘积证明 | 与闭区间的乘积不正规，由乘积判据排除可数仿紧性 | [`Dowker.one_space`](Dowker.lean#L12) |
+
+[论文与 Lean 对照表](docs/paper.md)按页码列出主定理、六条引理和两条命题，并解释三个定义。可直接查看[引理 2.1 中闭集的包含关系](Paper/Local.lean#L40)、[有限递归与策略的等价性](Paper/Feasibility.lean#L107)和[公共支撑集的测度下界](Paper/Support.lean#L23)。
+
 ## Goldbach 原始证明与独立补充
 
 下表链接到各自 PR 中首次引入该证明的提交，时间为 Git 的提交时间（UTC）。每个文件都与独立仓库中的编译副本逐字节一致。合并记录和原始题页见[来源索引](docs/sources.md)。
@@ -79,11 +90,11 @@ lake build
 lake env lean Audit.lean
 ~~~
 
-[Audit.lean](Audit.lean) 列出九个声明的公理依赖，均仅涉及 propext、Classical.choice 和 Quot.sound。四个存档模块保留了原文件头和原有导入方式，Lean 可能提示添加模块头。
+`lake build` 默认编译 `Dowker` 和 `Paper` 两个入口。[Audit.lean](Audit.lean) 列出 36 个声明的公理依赖，均仅涉及 `propext`、`Classical.choice` 和 `Quot.sound`。四个存档模块保留了原文件头和原有导入方式，Lean 可能提示添加模块头。
 
 ## 文献、署名与验证范围
 
 - 乘积判据见 [Dowker（1951）](https://doi.org/10.4153/CJM-1951-026-2) 和 [Atsuji 关于乘积的论文](https://dml.cz/manakin/handle/10338.dmlcz/700626)。
 - 形式化题面及参考构造见 [Formal Conjectures 第 27 章](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean)、[Topology by Example 的 BaloghLayers](https://topologybyexample.com/lean/Spaces/BaloghLayers.html)、[NOTICE](NOTICE) 及各 Lean 文件头。
-- DJ Carl（@CARL-JOSEPH-LEE），Codex 参与研究、形式化与写作。四份证明已合并至 [Goldbach Proofs](docs/sources.md)，其余五个声明为本仓库的推论及补充证明。Lean 核验的是所陈述的命题。本文不主张文献首创权，也未经过期刊同行评审。
+- DJ Carl（@CARL-JOSEPH-LEE），Codex 参与研究、形式化与写作。四份证明已合并至 [Goldbach Proofs](docs/sources.md)。论文对照、开覆盖证明和其他独立补充均在本仓库中维护。Lean 核验的是所陈述的命题。本文不主张文献首创权，也未经过期刊同行评审。
 - [中文讲义源文件](docs/dowker.zh.tex) 使用 XeLaTeX、宋体、黑体和微软雅黑。[中文演示](docs/seminar.zh.pptx) 含讲者备注与来源，封面为分层构造意象图。
