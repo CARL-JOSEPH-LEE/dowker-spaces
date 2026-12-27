@@ -1,0 +1,18 @@
+Dowker spaces
+DJ Carl (@CARL-JOSEPH-LEE), 2026. Research and formalization assisted by Codex.
+
+The four modules under Conjectures/BookProblems reproduce the published
+Goldbach Proofs sources without changes. See docs/sources.md and SHA256SUMS.
+https://github.com/CGandGameEngineLearner/goldbach-proofs
+Apache License 2.0. The original source notices are preserved.
+
+Problem statements for 492 and 502 draw on The Formal Conjectures Authors,
+https://github.com/google-deepmind/formal-conjectures (Apache License 2.0).
+Prior Lean development consulted: David R. MacIver and contributors,
+https://github.com/DRMacIver/topology-by-example (Apache License 2.0).
+Balogh's mathematical construction and the classical product results
+are credited in the source files, README and accompanying notes.
+
+The Lake manifest and toolchain pin come from Goldbach Proofs.
+The standalone Lake configuration, Dowker.lean, Expansion.lean and
+Audit.lean are specific to this repository.

@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,xeCJK,xcolor,geometry,fancyhdr,hyperref}
+\geometry{left=24mm,right=24mm,top=26mm,bottom=25mm,headheight=17pt}
+\setCJKmainfont[BoldFont=SimHei]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\definecolor{ink}{HTML}{101F3A}
+\definecolor{sea}{HTML}{204CAA}
+\definecolor{rust}{HTML}{993A20}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={一个 Dowker 空间回答三个经典问题},pdfauthor={DJ Carl}}
+\newcommand{\repo}{https://github.com/CARL-JOSEPH-LEE/dowker-spaces}
+\newcommand{\src}[2]{\href{\repo/blob/main/Conjectures/BookProblems/#1.lean}{#2}}
+\newcommand{\pr}[1]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/#1}{PR \##1}}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\head}[2]{{\sffamily\color{rust}\small #1}\par\smallskip{\fontsize{21}{28}\selectfont\sffamily\bfseries #2}\par\medskip}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\link}[1]{\href{\repo}{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.25}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}集合论拓扑\quad / \quad Dowker 空间}
+\fancyhead[R]{\sffamily\small DJ Carl}
+\fancyfoot[L]{\footnotesize\link{github.com/CARL-JOSEPH-LEE/dowker-spaces}}
+\fancyfoot[R]{\small\thepage}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\begin{document}\color{ink}
+\head{主定理\quad / \quad 集合论公理系统 ZFC}{一个 Dowker 空间回答三个经典问题}
+{\large 我们肯定回答《Open Problems in Topology II》第 492、502 题，并给出 Watson 第 39 题的反例。三个答案可以取同一个空间。}
+
+\sect{联合定理}
+存在基数为 $\cc=2^{\aleph_0}$ 的正规 $T_1$ 空间 $X$，满足下列条件。
+\begin{enumerate}
+\item 存在连续单射 $f:X\to\R$。
+\item $X$ 的每个开覆盖都具有局部可数的开加细。
+\item $X\times[0,1]$ 不正规，因而 $X$ 不可数仿紧。
+\end{enumerate}
+最后一项与正规 $T_1$ 条件使 $X$ 成为 Dowker 空间。有了前两项，实数标签能连续地区分所有点，覆盖又能在局部得到可数控制。这两种性质可以同时成立，仍然无法保证乘积正规。
+
+\sect{第 492 题\quad 是否存在次可度量的 Dowker 空间？}
+存在。把欧氏拓扑沿 $f$ 拉回，在同一个点集上便得到一个较粗的可度量拓扑。具体地，$d(x,y)=|f(x)-f(y)|$ 是度量，所有 $d$-开球在原拓扑中都开。这也解释了为什么只需连续单射，无须假设逆映射连续。
+
+\sect{第 502 题，即 Watson 第 40 题\quad 是否存在仿林德勒夫的 Dowker 空间？}
+存在。第二项说，对任意开覆盖，都能找到仍覆盖 $X$ 的开集族，每个成员包含在某个原覆盖成员内，并且每一点都有邻域只与至多可数多个新成员相交。
+
+\sect{Watson 第 39 题\quad 正则 $T_1$ 仿林德勒夫空间都可数仿紧吗？}
+否。这个例子甚至正规。若它可数仿紧，Dowker 的乘积定理就会推出 $X\times[0,1]$ 正规，和第三项矛盾。仅第 502 题的构造就足以给出这个反例。
+
+\sect{更强的分离要求}
+\href{https://topologybyexample.com/problems/tbe-op-0539.html}{Balogh 第 6(1) 题}还要求集合族正规性。取离散闭集族 $(F_i)$，先用至多遇到一个 $F_i$ 的开邻域覆盖全空间，再取局部可数的开加细。把所有遇到 $F_i$ 的加细成员合并为 $G_i$，便有 $F_i\subseteq G_i$。每个加细成员至多归入一组，故 $(G_i)$ 局部可数。这个\href{\repo/blob/main/Expansion.lean}{直接推论}给出了候选邻域。把它们同时缩成两两不交的开邻域，仍需额外论证。
+
+\vfill
+{\small\color{sea}\href{\repo/blob/main/Dowker.lean}{核对同一个空间的全部性质}\quad
+\href{\repo/blob/main/docs/construction.md}{阅读完整构造}\quad
+\href{\repo/blob/main/Audit.lean}{核对公理依赖}}
+\newpage
+\head{构造一\quad / \quad 实数标签与开覆盖}{如何让一个点只需记住可数多个索引？}
+沿用 Balogh 的分层思想。把 $a\in\R$ 看作列号，把 $n\in\N$ 看作高度。每个位置 $x=(a,n)$ 放置一条纤维 $A_x$，空间中的点写作 $(x,z)$，其中 $z\in A_x$。我们希望用 $z$ 区分点，同时保留足够多的层间联系。
+
+\sect{为每条纤维分配互不重复的标签}
+令 $\mu$ 为限制在 $[0,3]$ 上的勒贝格测度。取两两不交的集合 $A_x\subseteq\R\setminus\mathbb Q$，使每条纤维都遇到每个 $\mu$-正测度的 Borel 集。
+
+为什么能做到？把所有位置 $x$ 和正测度 Borel 集 $B$ 配对，按连续统基数对应的初始序数枚举。每一步给 $A_x$ 选入一个 $B$ 中尚未使用的无理数。候选有 $\cc$ 个，此前使用的少于 $\cc$ 个，因此总能继续。这个论证不需要连续统假设，也不要求纤维可测。
+
+\sect{给覆盖分配一张随点变化的索引表}
+对给定开覆盖，每条纤维的截面形成实数子空间的开覆盖。由第二可数性，可以为每条纤维 $i$ 选可数子族 $\mathcal U_i$ 覆盖该纤维，记 $O_i=\bigcup\mathcal U_i$。若把这些子族直接合并，邻域可能遇到不可数多个索引。
+
+构造为每个点 $p$ 指定可数索引集 $R(p)$。至少有一个 $i\in R(p)$ 满足 $p\in O_i$。并且下列两类集合都是开的：
+\[
+ V_i=O_i\cap\{q:i\in R(q)\},\qquad
+ W_p=\{q:R(q)\subseteq R(p)\}.
+\]
+取所有 $V_i\cap U$，其中 $U\in\mathcal U_i$。它们覆盖全空间且加细原覆盖。若 $W_p$ 与其中一个成员相交，取交点 $q$ 就有 $i\in R(q)\subseteq R(p)$。因此邻域 $W_p$ 至多遇到可数个可数族，所得加细局部可数。
+
+\sect{为何索引表能在纤维内局部不变？}
+候选表可能仅在一个开集 $V$ 内有效。先在 $V$ 内取紧核，再以有限多个有理端点区间覆盖紧核，并令区间的闭包仍落在 $V$ 内。对有理数 $r<s$，
+\[
+                 A_x\cap(r,s)=A_x\cap[r,s].
+\]
+于是这块区域在纤维内既开又闭。在这块区域用候选表，其余地方切换到必然有效的单项表 $\{x\}$。切换不会在纤维内产生边界，漏掉的测度还可以任意小。
+\newpage
+\head{构造二\quad / \quad 层间条件}{为什么覆盖与正规性可以共存？}
+还需要在不同纤维之间安排邻域。下面概述联合证明中用到的三个步骤。有限选择与同步的完整论证见\href{\repo/blob/main/docs/construction.md}{构造手稿第 5 至 7 节}。
+
+\sect{用有限条件规定邻域}
+开集在每条纤维上的截面相对开。若某个上层点在开集中，就要求能在它的标签附近列出有限个条件，使通过这些条件的下一层点也在开集中。这些条件能指定分离测试的一侧、避开小例外集、限制下层索引表及保留指定索引。
+
+条件可以取有限并，标签邻域可以取有限交。实数开集的标签原像使用空条件即可，故标签映射连续。不同纤维不共用标签，因此它也是单射。
+
+覆盖表按良序反复出现，每次只使用较早的索引约束。对一个给定开覆盖，所需见证合计只涉及至多 $\cc$ 个阶段。由 $\operatorname{cf}(2^\cc)>\cc$，能在这些阶段之后再次安排该表。这就把上一页的邻域要求纳入同一个拓扑。
+
+\sect{把逐层分离合并成全局分离}
+给定不交闭集 $H,K$。在第 $n$ 层用实数轴上的分离和小例外集安排不交开集 $P_n,Q_n$，使 $P_n$ 包含 $H$ 的第 $n$ 层，$Q_n$ 包含 $K$ 的第 $n$ 层及以上部分。交换 $H,K$ 得到 $P'_n,Q'_n$。于是
+\[
+ \bigcup_n\left(P_n\cap\bigcap_{i\le n}Q'_i\right),
+ \qquad \bigcup_n\left(P'_n\cap\bigcap_{i\le n}Q_i\right)
+\]
+分别包含 $H,K$。若左右两项相交，取两个指标中较小的一个，就会同时落入相应的一对不交开集。这个矛盾证明了正规性。
+
+\sect{把可数多个误差限制在同一个集合内}
+有限条件的选择需要相互兼容。手稿用有限博弈为各次选择保留互不冲突的额外索引，再把可数多个要求安排在同一列。给所用的每个例外集分配互异的指数 $m$，使测度至多为 $2^{-m}$。全部例外集的并 $D$ 满足
+\[
+                 \mu(D)\le\sum_{m=0}^\infty 2^{-m}=2<3.
+\]
+取 $C=\operatorname{supp}(\mu|_{D^c})$。它有正测度，且任何遇到 $C$ 的开区间都与 $C$ 有正测度的交。各层因此能在同一个支撑上选标签。
+\newpage
+\head{证明的收尾\quad / \quad 闭尾集}{没有公共点的闭集，为什么扩张后必相交？}
+令 $h(p)$ 为点 $p$ 的高度，取 $F_N=\{p:h(p)\ge N\}$。较低的初段开，故 $F_N$ 闭。每个点高度有限，所以 $\bigcap_NF_N=\varnothing$。关键在于
+\[
+ \boxed{\quad F_N\subseteq G_N,\quad G_N\text{ 开}\ (N\in\N)
+          \quad\Longrightarrow\quad \bigcap_N G_N\ne\varnothing.\quad}
+\]
+\sect{从上层向下传递}
+固定一列这样的开集。对这列要求进行上一页的同步，得到列 $b$ 和共同支撑 $C$。层间传递引理保证，若第 $n+1$ 层某个支撑上的标签对应的点属于 $G_N$，则在该标签附近，第 $n$ 层所有落在 $C$ 内的标签也对应于 $G_N$ 中的点。此处传递的是邻域条件，两层的标签本身互不相同。
+
+固定 $N$，记 $E_n$ 为第 $n$ 层纤维 $A_{(b,n)}$ 中落在 $C$ 内、对应点却不在 $G_N$ 的所有标签在实数轴上的闭包。若 $E_n\setminus E_{n+1}$ 有正测度，它一定含有第 $n+1$ 层的一个标签 $z$。因 $z\notin E_{n+1}$，上层点属于 $G_N$。传递引理给出一个邻域，避开下层所有被遗漏的标签，与 $z\in E_n$ 矛盾。
+
+因此 $\mu(E_n\setminus E_{n+1})=0$。从 $E_N=\varnothing$ 逐层下降，得 $\mu(E_0)=0$。对所有 $N$ 取这些第零层闭包的并仍为零测集。从 $C$ 的剩余部分取一个第零层标签，其对应点就属于所有 $G_N$。
+
+\sect{假设乘积正规，会发生什么？}
+令 $a_n=1/(n+1)$。下列开集包含整个零截面：
+\[
+ O=\bigcup_n\{p:h(p)<n\}\times[0,a_n).
+\]
+若乘积正规，可取开集 $U$ 使 $X\times\{0\}\subseteq U\subseteq\overline U\subseteq O$。令
+\[
+ G_n=\{p:(p,a_n)\notin\overline U\}.
+\]
+每个 $G_n$ 都开且包含 $F_n$。取公共点 $p$，则 $(p,a_n)$ 一直在 $\overline U$ 外，却收敛到开集 $U$ 内的 $(p,0)$，矛盾。故乘积不正规。\hfill$\square$
+\newpage
+\head{推论与核验\quad / \quad 讲义索引}{同一个反例适用于哪些乘积？}
+可数仿紧性要求每个可数开覆盖都有局部有限的开加细。对正规 $T_1$ 空间，经典乘积判据给出了它失效的等价表述。将判据应用于联合定理的 $X$，得到
+\[
+ \boxed{\ Y\text{ 为 }T_1\text{ 空间且含可数非闭子集}
+          \quad\Longrightarrow\quad X\times Y\text{ 不正规。}\ }
+\]
+例如，取 $Y=\{0\}\cup\{1/n:n\ge1\}$。删去 $0$ 所得子集可数但不闭，因而这个可数紧致因子就足以使乘积失去正规性。这里使用的乘积判据属于已有理论。
+
+\sect{四份公开证明与一条综合推论}
+下表中每一行都可点击。前四份源码保留公开合并版本。最后一行在同一条存在命题中组合联合构造与乘积判据，明确保证所有性质使用同一个 $X$。
+
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{44mm}p{65mm}l@{}}
+\textbf{数学结论}&\textbf{Lean 入口}&\textbf{公开记录}\\
+第 492 题&\src{BookProblem492}{BookProblem492}&\pr{14924}\\
+第 502 题 / Watson 40&\src{BookProblem502}{BookProblem502}&\pr{14931}\\
+联合加强&\src{RealParaDowker}{RealParaDowker}&\pr{14950}\\
+Watson 39&\src{Watson39}{Watson39}&\pr{15021}\\
+同一空间的推论&\href{\repo/blob/main/Dowker.lean}{Dowker.one\_space}&\href{\repo/blob/main/Audit.lean}{公理核验}
+\end{tabular}
+
+\sect{问题来源与方法}
+{\small
+\href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf\#page=56}{S. Watson, Problems I wish I could Solve}，1990，第 52 至 53 页。章内第 39、40 题对应全书第 107、108 题。
+
+\href{https://doi.org/10.1016/B978-044452208-5/50027-2}{P. J. Szeptycki, Small Dowker spaces}，2007，第 27 章。章内第 6、16 题对应全书第 492、502 题。后者归于 Tall 与 Watson。
+
+\href{https://doi.org/10.4153/CJM-1951-026-2}{C. H. Dowker, On countably paracompact spaces}，1951。另见\href{https://dml.cz/manakin/handle/10338.dmlcz/700626}{M. Atsuji 的乘积工作}。
+
+\href{https://doi.org/10.1090/S0002-9939-96-03610-6}{Z. Balogh, A small Dowker space in ZFC}，1996。形式化参考了 \href{https://topologybyexample.com/lean/Spaces/BaloghLayers.html}{Topology by Example} 与 \href{https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean}{Formal Conjectures}。}
+\vfill
+{\footnotesize DJ Carl，研究与形式化使用 Codex 辅助。本讲义概述构造，完整细节见手稿及 Lean 源码。形式化核验针对所列命题，不主张文献首证。}
+\end{document}
