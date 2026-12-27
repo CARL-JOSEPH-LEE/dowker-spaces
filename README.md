@@ -14,9 +14,9 @@
 
 | 原题 | 问题 | 同一空间给出的答案 |
 |---|---|---|
-| [Watson 39，1990 年第 52 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56) | 正则 $T_1$ 仿林德勒夫空间一定可数仿紧吗？ | [否，这个反例甚至正规。](Conjectures/BookProblems/Watson39.lean#L257) |
-| [502，章内第 16 题，第 237 页](https://topologybyexample.com/problems/tbe-op-0379.html) | 能否构造仿林德勒夫的 Dowker 空间？即 Tall 和 Watson 的问题，也是 Watson 40。 | [能。它的存在直接否定了上一问。](Conjectures/BookProblems/BookProblem502.lean#L1558) |
-| [492，章内第 6 题，第 235 页](https://topologybyexample.com/problems/tbe-op-0556.html) | 能否构造次可度量的 Dowker 空间？ | [能。连续单射给出一个较粗的可度量拓扑。](Conjectures/BookProblems/BookProblem492.lean#L867) |
+| [Watson 39，1990 年第 52 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56) | 正则 $T_1$ 仿林德勒夫空间一定可数仿紧吗？ | [否，这个反例甚至正规。](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9b8931ebf112335763e2d93d6c5c29e75d649d73/lean/Conjectures/BookProblems/Watson39.lean#L269) |
+| [502，章内第 16 题，第 237 页](https://topologybyexample.com/problems/tbe-op-0379.html) | 能否构造仿林德勒夫的 Dowker 空间？即 Tall 和 Watson 的问题，也是 Watson 40。 | [能。它的存在直接否定了上一问。](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/4fb6303173c51ae12dd32bf9784e384e1c661234/lean/Conjectures/BookProblems/BookProblem502.lean#L1558) |
+| [492，章内第 6 题，第 235 页](https://topologybyexample.com/problems/tbe-op-0556.html) | 能否构造次可度量的 Dowker 空间？ | [能。连续单射给出一个较粗的可度量拓扑。](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/4d542efbda4f57df7681d944f3b4efb3dca2df83/lean/Conjectures/BookProblems/BookProblem492.lean#L867) |
 
 ## 从“附近可数”到“附近有限”，差了多远？
 
@@ -30,7 +30,7 @@
 
 ## 联合构造难在哪里？
 
-[联合定理](Conjectures/BookProblems/RealParaDowker.lean#L1944)给出基数为 $2^{\aleph_0}$ 的正规 $T_1$ 空间 $X$，它有连续单射 $X\to\mathbb R$，每个开覆盖都有局部可数的开加细，而 $X\times[0,1]$ 不正规。[乘积推论](Dowker.lean)还允许将闭区间换成任何含有可数非闭子集的 $T_1$ 空间。
+[联合定理](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/18accb1974d4b4b628fffc6ccec0c75bedcc9de1/lean/Conjectures/BookProblems/RealParaDowker.lean#L1944)给出基数为 $2^{\aleph_0}$ 的正规 $T_1$ 空间 $X$，它有连续单射 $X\to\mathbb R$，每个开覆盖都有局部可数的开加细，而 $X\times[0,1]$ 不正规。[乘积推论](Dowker.lean)还允许将闭区间换成任何含有可数非闭子集的 $T_1$ 空间。
 
 分别给两道存在题各找一个例子，还不能保证两种性质在同一个空间里相容。沿用 [Balogh 的分层构造](https://doi.org/10.1090/S0002-9939-96-03610-6)时，需要让不同层彼此足够接近，才能破坏乘积的正规性。可一旦给不同的点赋予不同的实数标签，连续性又会限制哪些层间联系能够保留。一个位置可用的覆盖索引表，换个位置可能就失效了。
 
@@ -43,6 +43,22 @@ $$
 因此这块区域在纤维中既开又闭，切换索引表就不会在边界上出错。再统一控制各层舍去的例外集，就能留下所有层共用的正测度支撑，保住所需的层间联系。
 
 沿着证明读下去，可以依次查看[索引表切换](Conjectures/BookProblems/RealParaDowker.lean#L287)、[共同支撑](Conjectures/BookProblems/RealParaDowker.lean#L1253)、[闭尾集论证](Conjectures/BookProblems/RealParaDowker.lean#L1490)和[开加细](Conjectures/BookProblems/RealParaDowker.lean#L1890)。
+
+## Goldbach 原始证明与独立补充
+
+下表链接到各自 PR 中首次引入该证明的提交，时间为 Git 的提交时间（UTC）。每个文件都与独立仓库中的编译副本逐字节一致。合并记录和原始题页见[来源索引](docs/sources.md)。
+
+| 结果 | Goldbach 原始 Lean | UTC |
+|---|---|---|
+| 第 492 题 | [BookProblem492](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/4d542efbda4f57df7681d944f3b4efb3dca2df83/lean/Conjectures/BookProblems/BookProblem492.lean#L867) | 2026-12-26 19:37:06 |
+| 第 502 题 / Watson 40 | [BookProblem502](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/4fb6303173c51ae12dd32bf9784e384e1c661234/lean/Conjectures/BookProblems/BookProblem502.lean#L1558) | 2026-12-26 19:58:56 |
+| 联合定理 | [RealParaDowker](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/18accb1974d4b4b628fffc6ccec0c75bedcc9de1/lean/Conjectures/BookProblems/RealParaDowker.lean#L1944) | 2026-12-26 21:00:13 |
+| Watson 39 | [Watson39](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9b8931ebf112335763e2d93d6c5c29e75d649d73/lean/Conjectures/BookProblems/Watson39.lean#L269) | 2026-12-27 00:54:04 |
+
+[补充证明](Supplement.lean)给出了闭尾集论证的两个后果。令 $F_n$ 为高度至少为 $n$ 的点组成的闭集。
+
+- **公共紧集**。对任意一列开集 $G_n\supseteq F_n$，可以选定一列纤维和一个正测度紧集 $K\subseteq[0,3]$。这列纤维中，无论高度如何，只要点的标记在 $K$ 中，它就属于全部 $G_n$。每层都有这样的点。
+- **点有限加细也不存在**。对递增覆盖 $X\setminus F_n$ 的任意开加细，总有一点属于无穷多个加细集。这比排除局部有限加细更直接地说明该覆盖在哪一步失效。
 
 ## 想和同行讨论的下一步
 
@@ -57,16 +73,17 @@ $$
 ~~~sh
 git clone https://github.com/CARL-JOSEPH-LEE/dowker-spaces.git
 cd dowker-spaces
+sha256sum -c SHA256SUMS
 lake exe cache get
 lake build
 lake env lean Audit.lean
 ~~~
 
-[Audit.lean](Audit.lean) 列出六个声明的公理依赖，均仅涉及 propext、Classical.choice 和 Quot.sound。四个存档模块保留了原文件头和原有导入方式，Lean 可能提示添加模块头。
+[Audit.lean](Audit.lean) 列出九个声明的公理依赖，均仅涉及 propext、Classical.choice 和 Quot.sound。四个存档模块保留了原文件头和原有导入方式，Lean 可能提示添加模块头。
 
 ## 文献、署名与验证范围
 
 - 乘积判据见 [Dowker（1951）](https://doi.org/10.4153/CJM-1951-026-2) 和 [Atsuji 关于乘积的论文](https://dml.cz/manakin/handle/10338.dmlcz/700626)。
 - 形式化题面及参考构造见 [Formal Conjectures 第 27 章](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean)、[Topology by Example 的 BaloghLayers](https://topologybyexample.com/lean/Spaces/BaloghLayers.html)、[NOTICE](NOTICE) 及各 Lean 文件头。
-- DJ Carl（@CARL-JOSEPH-LEE），Codex 参与研究、形式化与写作。四份证明已合并至 [Goldbach Proofs](docs/sources.md)，另两条推论供解读。Lean 核验的是所陈述的命题。本文不主张文献首创权，也未经过期刊同行评审。
+- DJ Carl（@CARL-JOSEPH-LEE），Codex 参与研究、形式化与写作。四份证明已合并至 [Goldbach Proofs](docs/sources.md)，其余五个声明为本仓库的推论及补充证明。Lean 核验的是所陈述的命题。本文不主张文献首创权，也未经过期刊同行评审。
 - [中文讲义源文件](docs/dowker.zh.tex) 使用 XeLaTeX、宋体、黑体和微软雅黑。[中文演示](docs/seminar.zh.pptx) 含讲者备注与来源，封面为分层构造意象图。

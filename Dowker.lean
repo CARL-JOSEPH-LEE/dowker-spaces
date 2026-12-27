@@ -1,5 +1,6 @@
 import Conjectures.BookProblems.RealParaDowker
 import Expansion
+import Supplement
 
 /-! A single witness for all three questions, with the product test
 available for every T₁ factor containing a nonclosed countable set. -/
