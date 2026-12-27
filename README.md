@@ -6,6 +6,8 @@
 
 **我们在 ZFC 中构造了一个仿林德勒夫的 Dowker 空间，而且只用一个连续实函数，就能把它的所有点区分开。** 这个空间既是 Watson 第 39 题的反例，也是他第 40 题要找的例子。连续单射让它还回答了另一问，次可度量的 Dowker 空间能否存在。
 
+**英文预印本**　[A Submetrizable Para-Lindelöf Dowker Space](https://hexagonmath.org/abs/2612.09250v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.09250v1)
+
 [按论文编号查九条 Lean 证明](docs/paper.md) · [读中文讲义（6 页）](docs/dowker.zh.pdf) · [下载中文演示（14 页）](https://raw.githubusercontent.com/CARL-JOSEPH-LEE/dowker-spaces/main/docs/seminar.zh.pptx) · [看详细构造（英文）](docs/construction.md) · [查原题和公开证明](docs/sources.md)
 
 ## 492 和 502 是哪本书里的题？
