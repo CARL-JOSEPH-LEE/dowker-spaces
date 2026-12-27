@@ -40,7 +40,7 @@
 
 表中逐条核对的是数学命题。Lean 可以共用更一般的引理，也可以只调用某条引理所需的部分。例如引理 2.1 的完整陈述在本仓库单独证明，原构造中 [`Patch`](../Conjectures/BookProblems/RealParaDowker.lean#L102) 的接口只要求 $U\subseteq V$ 和 $U\subseteq F$ 等后续所需性质。引理 3.5 对应的[通用选择定理](../Conjectures/BookProblems/RealParaDowker.lean#L1161)还能同时处理一族更广的要求。形式化检查不对自然语言、历史归属或文献首创性作保证。
 
-英文稿中的独立仓库链接固定在[原有版本](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/tree/9522ef184025db240cd044d990a3b5b2bd33d440)，该版本保留了乘积判据证明。上表链接指向本次补充的版本。四份 Goldbach 证明的原始提交和校验方式见[来源索引](sources.md)。
+英文终稿中指向本仓库的四个链接均固定到 [`90450c46`](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/tree/90450c46ea960b17e85f564ebf727fd0f4b87ae4)。该版本包含上表九条结论的 Lean 证明，其中主定理可分别通过开覆盖和乘积判据两条路径证明。四份 Goldbach 证明的原始提交和校验方式见[来源索引](sources.md)。
 
 ## 本地复核
 

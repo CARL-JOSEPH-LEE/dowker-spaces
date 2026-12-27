@@ -6,8 +6,8 @@ Elliott Pearl 主编的 *Open Problems in Topology II*（Elsevier，2007）第 2
 
 | 2007 年全书编号 | 章内编号和页码 | 数学问题 | Formal Conjectures 题面 |
 |---|---|---|---|
-| 492 | [第 6 题，第 235 页](https://topologybyexample.com/problems/tbe-op-0556.html) | 次可度量的 Dowker 空间是否存在？ | [problem_492](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean#L68-L74) |
-| 502 | [第 16 题，第 237 页](https://topologybyexample.com/problems/tbe-op-0379.html) | 仿林德勒夫的 Dowker 空间是否存在？（Tall、Watson） | [problem_502](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean#L113-L122) |
+| 492 | [第 6 题，第 235 页](https://topologybyexample.com/problems/tbe-op-0556.html) | 次可度量的 Dowker 空间是否存在？ | [problem_492](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean#L76-L82) |
+| 502 | [第 16 题，第 237 页](https://topologybyexample.com/problems/tbe-op-0379.html) | 仿林德勒夫的 Dowker 空间是否存在？（Tall、Watson） | [problem_502](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean#L127-L135) |
 
 另一本书 *Open Problems in Topology*（J. van Mill 和 G. M. Reed 主编，1990）第 4 章由 Stephen Watson 撰写。他在[第 52 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56)列出第 39 题（全书第 107 题），在[第 53 页](https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=57)列出第 40 题（全书第 108 题）。后者与 2007 年的第 502 题相同。
 
