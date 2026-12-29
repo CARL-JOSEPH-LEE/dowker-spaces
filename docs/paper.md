@@ -1,12 +1,12 @@
 # 从论文编号查 Lean 证明
 
-*A Submetrizable Para-Lindelöf Dowker Space* 的核心是同一个空间 $X$。它同时具有仿林德勒夫性和一个到实数轴的连续单射，却有一个可数开覆盖连点有限的开加细都没有。这给出第 492 题和第 502 题所求的例子，并否定 Watson 第 39 题。Watson 第 40 题与第 502 题是同一问。[原书页码与各题出处](sources.md)
+[A Submetrizable Para-Lindelöf Dowker Space](https://hexagonmath.org/2612.09250v1) 的核心是同一个空间 $X$。它同时具有仿林德勒夫性和一个到实数轴的连续单射，却有一个可数开覆盖连点有限的开加细都没有。这给出第 492 题和第 502 题所求的例子，并否定 Watson 第 39 题。Watson 第 40 题与第 502 题是同一问。[原书页码与各题出处](sources.md)
 
 **读主结论**可以直接看 [第 1 节的联合定理](../Paper.lean#L101)。**读证明**建议先看 [第 4 节的第零层公共点](../Paper/Transfer.lean#L183)，再回到 [第 2 节的开覆盖](../Paper.lean#L79)。这样能先看出为何需要跨越所有高度的共同支撑。
 
 ## 九条正式结论
 
-页码按英文稿的 12 页版本标注。点击声明名可直接定位源码。新增声明在 `Dowker.Paper` 命名空间，复用的三个原始声明在 `BothLayers` 下。
+页码对应 [Hexagon 英文预印本第 1 版](https://hexagonmath.org/pdf/2612.09250v1)，共 12 页。点击声明名可直接定位源码。新增声明在 `Dowker.Paper` 命名空间，复用的三个原始声明在 `BothLayers` 下。
 
 | 页 | 论文编号 | 结论及需核对的条件 | Lean 声明 |
 |---:|---|---|---|
