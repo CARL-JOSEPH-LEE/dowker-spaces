@@ -6,7 +6,9 @@
 
 **我们在 ZFC 中构造了一个仿林德勒夫的 Dowker 空间，而且只用一个连续实函数，就能把它的所有点区分开。** 这个空间既是 Watson 第 39 题的反例，也是他第 40 题要找的例子。连续单射让它还回答了另一问，次可度量的 Dowker 空间能否存在。
 
-**Hexagon 英文预印本**　[A Submetrizable Para-Lindelöf Dowker Space](https://hexagonmath.org/2612.09250v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.09250v1)
+**Hexagon 英文预印本**　[A Submetrizable Para-Lindelöf Dowker Space](https://hexagonmath.org/2612.09250v1)
+
+[Zhongshu Li](https://hexagonmath.org/users/user_abbd0e08-0f77-45cf-b74a-f015d55821b1) · 2612.09250v1 · [阅读 PDF（12 页）](https://hexagonmath.org/pdf/2612.09250v1) · [下载 LaTeX 源码](https://hexagonmath.org/src/2612.09250v1) · [BibTeX](https://hexagonmath.org/api/bibtex/2612.09250v1) · [引用信息](CITATION.cff)
 
 [按论文编号查九条 Lean 证明](docs/paper.md) · [读中文讲义（6 页）](docs/dowker.zh.pdf) · [下载中文演示（14 页）](https://raw.githubusercontent.com/CARL-JOSEPH-LEE/dowker-spaces/main/docs/seminar.zh.pptx) · [看详细构造（英文）](docs/construction.md) · [查原题和公开证明](docs/sources.md)
 
@@ -95,6 +97,8 @@ lake env lean Audit.lean
 `lake build` 默认编译 `Dowker` 和 `Paper` 两个入口。[Audit.lean](Audit.lean) 列出 36 个声明的公理依赖，均仅涉及 `propext`、`Classical.choice` 和 `Quot.sound`。四个存档模块保留了原文件头和原有导入方式，Lean 可能提示添加模块头。
 
 ## 文献、署名与验证范围
+
+预印本由 Zhongshu Li 署名，2026 年 12 月 27 日在 Hexagon 公开，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。仓库代码采用 [Apache 2.0](LICENSE) 许可。引用 Lean 证明时请注明所用的提交哈希。
 
 - 乘积判据见 [Dowker（1951）](https://doi.org/10.4153/CJM-1951-026-2) 和 [Atsuji 关于乘积的论文](https://dml.cz/manakin/handle/10338.dmlcz/700626)。
 - 形式化题面及参考构造见 [Formal Conjectures 第 27 章](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean)、[Topology by Example 的 BaloghLayers](https://topologybyexample.com/lean/Spaces/BaloghLayers.html)、[NOTICE](NOTICE) 及各 Lean 文件头。
