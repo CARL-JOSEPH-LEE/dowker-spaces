@@ -104,3 +104,14 @@ lake env lean Audit.lean
 - 形式化题面及参考构造见 [Formal Conjectures 第 27 章](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean)、[Topology by Example 的 BaloghLayers](https://topologybyexample.com/lean/Spaces/BaloghLayers.html)、[NOTICE](NOTICE) 及各 Lean 文件头。
 - DJ Carl（@CARL-JOSEPH-LEE），Codex 参与研究、形式化与写作。四份证明已合并至 [Goldbach Proofs](docs/sources.md)。论文对照、开覆盖证明和其他独立补充均在本仓库中维护。Lean 核验的是所陈述的命题。本文不主张文献首创权，也未经过期刊同行评审。
 - [中文讲义源文件](docs/dowker.zh.tex) 使用 XeLaTeX、宋体、黑体和微软雅黑。[中文演示](docs/seminar.zh.pptx) 含讲者备注与来源，封面为分层构造意象图。
+
+## Palomar 核验版本
+
+本分支将论文配套代码迁移到 Lean 模块系统。上文的历史链接、文件哈希及原样保留的说明均对应[迁移前的版本](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/tree/af2b9a5cd4662a83b3498bf760f55e043bd08c37)。
+
+核验范围见[独立命题](Challenge.lean)、[证明入口](Solution.lean)和[来源与范围说明](formalization.yaml)。命题文件按核验规范留空。证明入口单独导入已证明的模块，不导入命题文件。
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+```

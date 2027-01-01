@@ -1,4 +1,9 @@
-import Mathlib
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 A para-Lindelöf Dowker space
@@ -46,7 +51,7 @@ def Universal (u : Codes) : Prop :=
   ∀ (M : Set Tag), M.Countable → ∀ r : Tag → Setting, ∀ Z : Set ℝ, Z.Countable →
     ∃ b : ℝ, b ∉ Z ∧ ∀ p ∈ M, u b p = r p
 
-private def blank : Setting := (none, ⟨∅, Set.countable_empty⟩)
+def blank : Setting := (none, ⟨∅, Set.countable_empty⟩)
 
 lemma codeProd {α β : Type} (ha : Cardinal.mk α ≤ 𝔠) (hb : Cardinal.mk β ≤ 𝔠) : Cardinal.mk (α × β) ≤ 𝔠 := by
   rw [mk_prod, lift_id, lift_id]

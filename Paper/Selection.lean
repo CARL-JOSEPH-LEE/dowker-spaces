@@ -1,4 +1,9 @@
-import Paper.Feasibility
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Feasibility
+
+@[expose] public section
 
 /-!
 # Reflection and simultaneous selection (§3)

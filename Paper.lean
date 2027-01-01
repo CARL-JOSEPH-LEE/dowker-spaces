@@ -1,6 +1,11 @@
-import Paper.Transfer
-import Supplement
-import Conjectures.BookProblems.Watson39
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Transfer
+public import Supplement
+public import Conjectures.BookProblems.Watson39
+
+@[expose] public section
 
 /-!
 # A Submetrizable Para-Lindelöf Dowker Space

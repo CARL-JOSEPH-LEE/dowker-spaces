@@ -1,4 +1,9 @@
-import Paper.Selection
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Selection
+
+@[expose] public section
 
 /-!
 # The common support in §4

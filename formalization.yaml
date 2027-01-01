@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: A Submetrizable Para-Lindelöf Dowker Space
+  description: There exists a normal T₁ space of cardinality continuum which admits a continuous injection
+    into the real line and locally countable open refinements of all open covers, yet is not countably
+    paracompact. The same space answers Watson's Problems 39 and 40 and Szeptycki's Problems 492 and 502,
+    with 40 and 502 denoting one question.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - math.GN
+  msc2020:
+  - 54D15
+  - 54D20
+sources:
+- title: A Submetrizable Para-Lindelöf Dowker Space
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2612.09250v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: Watson, Problems 39 and 40, Open Problems in Topology (1990)
+  id: https://staff.fnwi.uva.nl/j.vanmill/papers/papers1990/opit.pdf#page=56
+  relationship: background
+  note: The two covering questions.
+- title: Szeptycki, Small Dowker spaces, Open Problems in Topology II, Chapter 27
+  id: https://doi.org/10.1016/B978-044452208-5/50027-2
+  relationship: background
+  note: Problems 492 and 502.
+- title: Balogh, A small Dowker space in ZFC
+  id: https://doi.org/10.1090/S0002-9939-96-03610-6
+  relationship: background
+  note: Precedent for the layered construction.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/dowker-spaces/tree/af2b9a5cd4662a83b3498bf760f55e043bd08c37
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9b8931ebf112335763e2d93d6c5c29e75d649d73/lean/Conjectures/BookProblems/Watson39.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/18accb1974d4b4b628fffc6ccec0c75bedcc9de1/lean/Conjectures/BookProblems/RealParaDowker.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: The statement gives one topology and one witness for all three questions. A continuous real injection
+    yields a coarser metrizable topology. Countable paracompactness is phrased with locally finite refinements
+    of countable open covers. The comparison uses this direct covering formulation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: The statement gives one topology and one witness for all three questions. A continuous
+    real injection yields a coarser metrizable topology. Countable paracompactness is phrased with locally
+    finite refinements of countable open covers. The comparison uses this direct covering formulation.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Theorem 1.1
+    lean: Registry.joint
+    module: Solution
+    status: proved
+    note: One space combines the real injection and the para-Lindelöf property with failure of countable
+      paracompactness.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.

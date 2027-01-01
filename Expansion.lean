@@ -1,4 +1,9 @@
-import Conjectures.BookProblems.Watson39
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.BookProblems.Watson39
+
+@[expose] public section
 
 /-!
 A standard consequence of the covering property, included to clarify

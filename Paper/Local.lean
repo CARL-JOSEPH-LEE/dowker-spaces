@@ -1,4 +1,9 @@
-import Conjectures.BookProblems.RealParaDowker
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.BookProblems.RealParaDowker
+
+@[expose] public section
 
 /-!
 # Real labels, intervals and prepared conditions

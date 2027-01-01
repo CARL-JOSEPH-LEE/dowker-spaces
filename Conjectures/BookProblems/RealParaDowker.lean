@@ -1,6 +1,11 @@
-import Mathlib
-import Conjectures.BookProblems.BookProblem492
-import Conjectures.BookProblems.BookProblem502
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.BookProblems.BookProblem492
+public import Conjectures.BookProblems.BookProblem502
+
+@[expose] public section
 
 /-!
 Simultaneous covering and separation properties of a Dowker space.

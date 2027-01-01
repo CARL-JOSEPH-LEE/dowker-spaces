@@ -22,3 +22,9 @@ name = "Supplement"
 [[lean_lib]]
 name = "Paper"
 globs = ["Paper", "Paper.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

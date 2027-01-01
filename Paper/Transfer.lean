@@ -1,5 +1,10 @@
-import Paper.Local
-import Paper.Support
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Local
+public import Paper.Support
+
+@[expose] public section
 
 /-!
 # Transfer with a certified representative (§4)

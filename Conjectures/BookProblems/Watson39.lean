@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.BookProblems.BookProblem502
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.BookProblems.BookProblem502
+
+@[expose] public section
 
 /-!
 Countable paracompactness and Watson's Problem 39.

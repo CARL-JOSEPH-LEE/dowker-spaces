@@ -1,4 +1,9 @@
-import Conjectures.BookProblems.RealParaDowker
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.BookProblems.RealParaDowker
+
+@[expose] public section
 
 /- Supplement to the Chinese manuscript. Adapted from BothLayers.meetTails
    and geometryExists in RealParaDowker.lean, from the original Goldbach proof.

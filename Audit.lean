@@ -1,5 +1,10 @@
-import Dowker
-import Paper
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Dowker
+public import Paper
+
+@[expose] public section
 
 -- The four archived proofs and the original independent supplements.
 
